@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11100f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="THE DEN">
+<link rel="manifest" href="manifest.webmanifest"><title>THE DEN 2.0</title>
+<style>
+:root{--bg:#11100f;--panel:#1b1917;--panel2:#25211d;--gold:#c99d63;--cream:#f2e9dc;--muted:#a69b8e;--line:#39332c;--green:#a5b89a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#3a2b20 0%,var(--bg) 48%);color:var(--cream);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:560px;margin:auto;min-height:100vh;padding:env(safe-area-inset-top) 16px calc(88px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 2px 16px}.brand{letter-spacing:.28em;font-size:13px;font-weight:850;color:var(--gold)}.sub{font-size:9px;color:var(--muted);letter-spacing:.18em;margin-top:4px}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 10px;color:var(--muted);font-size:10px}
+.view{display:none}.view.active{display:block}.hero{border:1px solid #594532;border-radius:22px;padding:22px;background:linear-gradient(135deg,#35271d,#1a1714 70%);position:relative;overflow:hidden}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:.2em;font-weight:800}.hero h1{font:400 34px/1.05 Georgia,serif;margin:12px 0 8px}.hero p{color:#c4b7a7;font-size:13px;line-height:1.5;max-width:310px;margin:0}.hero-mark{position:absolute;right:-12px;bottom:-42px;font-size:150px;opacity:.12}
+.head{display:flex;justify-content:space-between;align-items:end;margin:25px 2px 12px}.head h2{font:400 22px Georgia,serif;margin:0}.head span{font-size:10px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.person{border:1px solid var(--line);border-radius:17px;overflow:hidden;background:var(--panel);text-align:left;color:inherit;padding:0;min-width:0}.portrait{height:150px;display:flex;align-items:end;padding:12px;position:relative;overflow:hidden;background:linear-gradient(145deg,#71523a,#211a16 70%);background-size:cover;background-position:center}.portrait:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.72))}.tag{z-index:1;font-size:9px;letter-spacing:.13em;color:#f4dfc4;text-transform:uppercase}.info{padding:12px}.info h3{font:400 19px Georgia,serif;margin:0 0 4px}.meta{font-size:10px;color:var(--gold)}.desc{font-size:11px;color:var(--muted);line-height:1.4;margin-top:7px}
+.btn{border:0;border-radius:12px;padding:12px 15px;font-weight:750}.primary{background:var(--gold);color:#1b1510;width:100%;margin-top:13px}.secondary{background:var(--panel2);color:var(--cream);border:1px solid var(--line)}.small{padding:8px 10px;font-size:11px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(17,16,15,.95);backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:4}.navinner{width:min(560px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.nav button{background:none;border:0;color:var(--muted);font-size:9px;padding:5px}.nav button.active{color:var(--gold)}.nav b{display:block;font-size:18px;margin-bottom:3px}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:17px;padding:15px;margin-top:12px}.card h3{font:400 20px Georgia,serif;margin:0 0 7px}.muted{color:var(--muted);font-size:11px;line-height:1.5}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chathead{display:flex;align-items:center;gap:10px;padding:10px 0 15px;border-bottom:1px solid var(--line)}.back{background:none;border:0;color:var(--gold);font-size:25px;padding:3px 8px 3px 0}.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#9b7551,#33241b);font-size:22px;background-size:cover;background-position:center}.chathead h2{font:400 21px Georgia,serif;margin:0}.chathead small{color:var(--green);font-size:10px}
+.messages{display:flex;flex-direction:column;gap:10px;padding:17px 0;min-height:40vh}.bubble{max-width:84%;padding:12px 14px;border-radius:16px;font-size:13px;line-height:1.45;overflow-wrap:anywhere}.them{align-self:flex-start;background:#28231e;border:1px solid #40372e;border-bottom-left-radius:4px}.me{align-self:flex-end;background:#8d6945;color:#fff5e8;border-bottom-right-radius:4px}.time{font-size:9px;opacity:.65;margin-top:4px}.reply-area{display:flex;flex-direction:column;gap:8px}.reply{background:#211e1a;border:1px solid var(--line);border-radius:12px;color:var(--cream);padding:12px;text-align:left;font-size:12px}
+.field{margin:12px 0}.field label{display:block;font-size:11px;color:var(--gold);margin-bottom:6px}.field input,.field textarea,.field select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#141210;color:var(--cream);outline:none}.field textarea{min-height:76px;resize:vertical}.field select{appearance:auto}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.photo-preview{width:100%;height:190px;border-radius:14px;border:1px dashed #65513b;background:#1b1815;display:grid;place-items:center;overflow:hidden;color:var(--muted);font-size:12px}.photo-preview img{width:100%;height:100%;object-fit:cover}.notice{text-align:center;color:var(--muted);font-size:10px;line-height:1.5;margin:15px 8px}.empty{text-align:center;padding:25px;color:var(--muted);font-size:12px;line-height:1.6}.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#e6d1b6;color:#20170f;padding:10px 14px;border-radius:99px;font-size:12px;display:none;z-index:8}
+@media(min-width:600px){.app{padding-top:24px}}
+</style></head>
+<body><div class="app">
+<header><div><div class="brand">THE DEN</div><div class="sub">YOUR PRIVATE FICTIONAL WORLD</div></div><div class="pill">✦ VERSION 2.0</div></header>
+
+<main id="home" class="view active">
+<section class="hero"><div class="eyebrow">WELCOME BACK, MEMBER</div><h1>Your world.<br>Your people.</h1><p>Meet the regulars, create someone entirely your own, and let the conversations unfold.</p><div class="hero-mark">♠</div></section>
+<div class="head"><h2>The regulars</h2><span>FICTIONAL CHARACTERS</span></div><div class="grid" id="people"></div>
+<div class="head"><h2>Your creations</h2><button class="btn secondary small" onclick="showView('create')">＋ Create a man</button></div><div class="grid" id="customPeople"></div>
+<div class="card"><div class="row"><h3>✉ A surprise message</h3><span class="meta">TONIGHT</span></div><p class="muted" id="surpriseText">One of the guys might be thinking about you.</p><button class="btn secondary" style="width:100%" onclick="surprise()">See who's texting</button></div>
+<p class="notice">All characters are fictional. Conversations in this edition are locally generated from character profiles and your choices; no real person is being impersonated.</p>
+</main>
+
+<main id="chat" class="view"><div class="chathead"><button class="back" onclick="showView('home')">‹</button><div class="avatar" id="chatAvatar">♟</div><div style="flex:1"><h2 id="chatName">Marcus</h2><small id="chatStatus">● Around tonight</small></div><button class="btn secondary small" onclick="characterDetails()">Profile</button></div>
+<div class="messages" id="messages"></div><div class="reply-area" id="replies"></div>
+<div class="field" style="display:flex;gap:7px;margin-top:10px"><input id="freeText" placeholder="Write your own message…" style="flex:1;min-width:0;padding:12px;border-radius:11px;border:1px solid var(--line);background:#171411;color:var(--cream)"><button class="btn primary" style="width:auto;margin:0" onclick="sendFree()">Send</button></div>
+<p class="notice">Personality-driven prototype replies · Your chat history is saved on this device.</p></main>
+
+<main id="create" class="view">
+<div class="head"><h2>Character Studio</h2><span>MAKE HIM YOURS</span></div>
+<div class="card"><div class="eyebrow">01 / HIS PORTRAIT</div><div class="photo-preview" id="photoPreview">Your character's photo will appear here</div><div class="field"><label>Choose a picture from your iPhone</label><input id="photo" type="file" accept="image/*" onchange="previewPhoto(event)"></div><p class="muted">Choose a picture you have permission to use. The photo stays in this browser on this device.</p></div>
+<div class="card"><div class="eyebrow">02 / THE BASICS</div>
+<div class="field"><label>His name *</label><input id="cName" maxlength="28" placeholder="e.g. Adrian"></div>
+<div class="two"><div class="field"><label>Age *</label><input id="cAge" type="number" min="18" max="99" placeholder="30"></div><div class="field"><label>Occupation</label><input id="cJob" maxlength="40" placeholder="Architect, trainer…"></div></div>
+<div class="field"><label>Appearance</label><input id="cLook" maxlength="100" placeholder="Tall, broad, bearded, hairy chest…"></div>
+<div class="field"><label>Personality</label><select id="cPersonality"><option>Warm and affectionate</option><option>Confident and teasing</option><option>Quiet and mysterious</option><option>Funny and energetic</option><option>Protective and thoughtful</option><option>Shy but sweet</option><option>Charming and sophisticated</option><option>Competitive gym enthusiast</option></select></div>
+<div class="field"><label>How does he talk?</label><select id="cStyle"><option>Casual and playful</option><option>Gentle and caring</option><option>Flirty and cheeky</option><option>Short and direct</option><option>Witty and sarcastic</option></select></div>
+<div class="field"><label>His backstory</label><textarea id="cStory" maxlength="500" placeholder="Where is he from? What does he enjoy? What's his life like?"></textarea></div>
+<div class="field"><label>How does he know you?</label><select id="cRelation"><option>New friend</option><option>Gym buddy</option><option>Old friend</option><option>Someone you just met</option><option>Flirty acquaintance</option><option>Close companion</option></select></div>
+<button class="btn primary" onclick="saveCharacter()">✦ Add him to The Den</button></div>
+<p class="notice">Custom character photos and details are stored locally in your browser. Avoid uploading private or sensitive images.</p>
+</main>
+
+<main id="club" class="view"><div class="head"><h2>Your clubhouse</h2><span>MEMBER CARD</span></div>
+<div class="hero"><div class="eyebrow">FOUNDING MEMBER</div><h1 id="welcomeName">Your corner<br>of the Den.</h1><p>Your fictional club, your characters, your conversations.</p></div>
+<div class="card"><h3>Your nickname</h3><div class="field"><input id="nickname" maxlength="22" placeholder="What should the men call you?"></div><button class="btn primary" onclick="saveNickname()">Save nickname</button></div>
+<div class="card"><h3>Conversation memory</h3><p class="muted">Chats and character profiles are saved in this browser on this device.</p><div class="row"><span class="muted">Conversations started</span><strong id="chatCount">0</strong></div><div class="row" style="margin-top:9px"><span class="muted">Your custom characters</span><strong id="customCount">0</strong></div><button class="btn secondary" style="width:100%;margin-top:14px" onclick="resetChats()">Clear conversations</button></div>
+<div class="card"><h3>About the AI upgrade</h3><p class="muted">This build has a local personality-driven reply engine. For genuine generative AI with longer-term memory, a secure server connection to an AI model must be added. Never put a private API key directly in this app.</p></div>
+</main>
+</div>
+<nav class="nav"><div class="navinner">
+<button class="active" data-view="home" onclick="showView('home')"><b>⌂</b>THE DEN</button>
+<button data-view="chat" onclick="goMessages()"><b>✉</b>MESSAGES</button>
+<button data-view="create" onclick="showView('create')"><b>＋</b>CREATE</button>
+<button data-view="club" onclick="showView('club')"><b>♙</b>MY CLUB</button>
+</div></nav><div class="toast" id="toast"></div>
+<script>
+const defaults=[
+{id:"marcus",name:"Marcus",age:32,job:"Architect",look:"6'3 · broad shoulders · full beard",personality:"Warm and affectionate",style:"Gentle and caring",relation:"Friend",tag:"THE GENTLE GIANT",emoji:"♟",desc:"Quietly funny, thoughtful, and softer than he looks.",opening:"Hey, you. I was making coffee and thought I'd see how your evening is going.",story:"Enjoys cooking, old films and late-night walks.",custom:false},
+{id:"dante",name:"Dante",age:29,job:"Tattoo artist",look:"6'1 · athletic · tattoos · dark beard",personality:"Confident and teasing",style:"Witty and sarcastic",relation:"Flirty acquaintance",tag:"THE BAD BOY",emoji:"⚡",desc:"A sharp grin, a sharper tongue, and a playful competitive streak.",opening:"Well, look who finally showed up. I was starting to think you forgot about me.",story:"Loves motorcycles, loud music and spontaneous road trips.",custom:false},
+{id:"alexander",name:"Alexander",age:39,job:"Business owner",look:"6'2 · thick build · salt-and-pepper beard",personality:"Charming and sophisticated",style:"Gentle and caring",relation:"New friend",tag:"THE GENTLEMAN",emoji:"♜",desc:"Composed, warm, and a fan of excellent conversation.",opening:"Good evening. I was hoping we'd get a chance to talk tonight.",story:"Enjoys books, jazz and weekend walks.",custom:false},
+{id:"leo",name:"Leo",age:27,job:"Personal trainer",look:"6'0 · athletic · curly hair · stubble",personality:"Funny and energetic",style:"Casual and playful",relation:"Gym buddy",tag:"THE GYM BRO",emoji:"✦",desc:"Big energy, bigger appetite, and always up for a challenge.",opening:"BROOO. You alive? Leg day nearly ended me today 😂",story:"Loves lifting, cooking and terrible action movies.",custom:false}
+];
+let db=JSON.parse(localStorage.getItem("den2_db")||'{"custom":[],"chats":{},"nickname":""}');
+let all=()=>[...defaults,...db.custom],active=null,pendingPhoto="";
+function save(){try{localStorage.setItem("den2_db",JSON.stringify(db));}catch(e){toast("Storage is full. Try a smaller photo.");}updateCounts()}
+function updateCounts(){document.getElementById("chatCount").textContent=Object.keys(db.chats).length;document.getElementById("customCount").textContent=db.custom.length}
+function safe(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showView(v){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===v));document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.view===v));if(v==="club"){document.getElementById("nickname").value=db.nickname||"";document.getElementById("welcomeName").innerHTML=db.nickname?"Welcome back,<br>"+safe(db.nickname)+".":"Your corner<br>of the Den."}if(v==="chat"&&!active)showView("home")}
+function goMessages(){if(active)showView("chat");else{let latest=Object.keys(db.chats).pop();if(latest)openChat(latest);else toast("Start a conversation with someone first.")}}
+function card(m){let bg=m.photo?`background-image:linear-gradient(0deg,rgba(0,0,0,.45),transparent),url("${m.photo}")`:"";return `<button class="person" onclick="openChat('${m.id}')"><div class="portrait" style="${bg}">${m.photo?"":`<span style="font-size:70px;position:absolute;right:20px;top:22px;opacity:.65">${m.emoji||"♟"}</span>`}<span class="tag">${safe(m.tag||"YOUR CREATION")}</span></div><div class="info"><h3>${safe(m.name)}</h3><div class="meta">${safe(m.age)} · ${safe(m.job||m.look||"Club member")}</div><div class="desc">${safe(m.desc||m.personality)}</div></div></button>`}
+function render(){document.getElementById("people").innerHTML=defaults.map(card).join("");document.getElementById("customPeople").innerHTML=db.custom.length?db.custom.map(card).join(""):'<div class="empty" style="grid-column:1/-1">No custom characters yet.<br>Create your first one and invite him in. ✦</div>';updateCounts()}
+function openChat(id){active=id;let m=all().find(x=>x.id===id);if(!m)return;if(!db.chats[id])db.chats[id]=[{from:"them",text:m.opening,time:"Tonight"}];save();document.getElementById("chatName").textContent=m.name;let av=document.getElementById("chatAvatar");av.textContent=m.emoji||"♟";av.style.backgroundImage=m.photo?`url("${m.photo}")`:"";renderChat();showView("chat")}
+function renderChat(){let msgs=db.chats[active]||[],m=all().find(x=>x.id===active);document.getElementById("messages").innerHTML=msgs.map(x=>`<div class="bubble ${x.from}">${safe(x.text)}<div class="time">${safe(x.time||"Now")}</div></div>`).join("");document.getElementById("replies").innerHTML="";document.getElementById("messages").scrollTop=99999}
+function responseFor(m,text){
+ let t=text.toLowerCase(),p=m.personality||"Warm and affectionate",style=m.style||"Casual and playful",name=db.nickname?db.nickname:"you";
+ let choices=[];
+ if(/how are you|how's it going|how are things/.test(t)) choices=["I'm doing alright, thanks for asking. It's nice having someone check in.","Better now that we're talking. How about you?","Can't complain. Tell me what's been happening with you."];
+ else if(/miss/.test(t)) choices=["I was wondering when you'd say that. I might've missed you too.","A little, yeah. Don't make me admit it twice.","You noticed I was quiet? That's kind of sweet."];
+ else if(/gym|workout|train|muscle|leg day|chest day/.test(t)) choices=["Got a session in earlier. I'm trying to stay consistent. What have you been training?","You know I never say no to talking about the gym. What's your current goal?","Rest day for me today. Even the strongest guy needs one."];
+ else if(/sad|bad day|tired|stress|rough/.test(t)) choices=["Hey, take a breath. Want to tell me what happened? I'm listening.","Sorry it's been one of those days. You don't have to pretend everything's fine with me.","Come sit for a minute. We can talk about it, or find something to take your mind off it."];
+ else if(/love|like you|handsome|hot|cute|beautiful/.test(t)) choices=["You're making it difficult for me to play it cool now.","That's a dangerous thing to say to a man with an ego. 😉","Well, that's genuinely lovely of you to say."];
+ else if(/what are you doing|up to|tonight/.test(t)) choices=["Just winding down. A bit of music, something to eat, and a quiet evening.","I was deciding what to do next. Talking to you is a pretty good option.","Nothing too exciting yet. Got any ideas for me?"];
+ else if(/work|job|busy/.test(t)) choices=["It's been a full day, but I'm finally off the clock.","Work was alright. I'm trying not to bring it home with me.","A little busy, but I can always make time for a good conversation."];
+ else choices=[
+   `I hear you. Tell me a little more — what made you think of that?`,
+   `That's interesting. You always give me something to think about, ${name}.`,
+   `Ha, I wasn't expecting that. What happened next?`,
+   `I like hearing what's on your mind. What's the story behind that?`
+ ];
+ let answer=choices[Math.floor(Math.random()*choices.length)];
+ if(p.includes("Funny")||p.includes("teasing")||style.includes("sarcastic")) answer=answer.replace("That's interesting.","Okay, now you've got my attention.").replace("I hear you.","Alright, I'm listening — don't leave out the good part.");
+ if(p.includes("Quiet")||p.includes("Shy")) answer=answer.replace("Ha, I wasn't expecting that.","I didn't expect you to say that, but I'm glad you did.");
+ return answer;
+}
+function sendFree(){let input=document.getElementById("freeText"),text=input.value.trim();if(!text||!active)return;let m=all().find(x=>x.id===active);db.chats[active].push({from:"me",text,time:"Now"});db.chats[active].push({from:"them",text:responseFor(m,text),time:"Now"});input.value="";save();renderChat()}
+document.getElementById("freeText").addEventListener("keydown",e=>{if(e.key==="Enter")sendFree()});
+function surprise(){let pool=all(),m=pool[Math.floor(Math.random()*pool.length)],lines=["Hey, just checking in. How's your evening going?","Something reminded me of our conversation earlier.","You went quiet on me. Everything alright?","I've got a story for you when you're free.","I was just thinking we should catch up. You around?"];db.chats[m.id]=db.chats[m.id]||[{from:"them",text:m.opening,time:"Tonight"}];db.chats[m.id].push({from:"them",text:lines[Math.floor(Math.random()*lines.length)],time:"Just now"});save();document.getElementById("surpriseText").textContent=m.name+" just sent you a message.";openChat(m.id)}
+function previewPhoto(e){let f=e.target.files[0];if(!f)return;if(!f.type.startsWith("image/"))return toast("Please choose an image.");if(f.size>2.5*1024*1024)return toast("Choose an image under 2.5 MB.");let r=new FileReader();r.onload=()=>{pendingPhoto=r.result;document.getElementById("photoPreview").innerHTML=`<img src="${pendingPhoto}" alt="Character preview">`};r.readAsDataURL(f)}
+function saveCharacter(){let name=document.getElementById("cName").value.trim(),age=Number(document.getElementById("cAge").value);if(!name||age<18||age>99)return toast("Add a name and an age of 18 or older.");let personality=document.getElementById("cPersonality").value,look=document.getElementById("cLook").value.trim(),job=document.getElementById("cJob").value.trim(),story=document.getElementById("cStory").value.trim();let m={id:"custom_"+Date.now(),name,age,job,look,personality,style:document.getElementById("cStyle").value,relation:document.getElementById("cRelation").value,story,photo:pendingPhoto,tag:"YOUR CREATION",emoji:"♟",desc:look||personality,opening:`Hey, it's ${name}. Glad we finally got a chance to talk.`,custom:true};db.custom.push(m);save();["cName","cAge","cJob","cLook","cStory"].forEach(id=>document.getElementById(id).value="");document.getElementById("photo").value="";document.getElementById("photoPreview").textContent="Your character's photo will appear here";pendingPhoto="";render();showView("home");toast(name+" joined The Den ✦")}
+function characterDetails(){let m=all().find(x=>x.id===active);if(!m)return;alert(`${m.name}, ${m.age}\n${m.job||"Occupation not set"}\n${m.look||""}\nPersonality: ${m.personality||"Not specified"}\nRelationship: ${m.relation||"Club member"}\n\n${m.story||m.desc||""}`)}
+function saveNickname(){db.nickname=document.getElementById("nickname").value.trim();save();showView("club");toast("Nickname saved")}
+function resetChats(){if(confirm("Clear all conversations? Your characters will remain.")){db.chats={};save();toast("Conversations cleared")}}
+function toast(s){let t=document.getElementById("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",2300)}
+render();if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script></body></html>

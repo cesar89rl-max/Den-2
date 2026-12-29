@@ -1,0 +1,9 @@
+{
+  "name": "THE DEN \u2014 Private Fictional World",
+  "short_name": "THE DEN",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#11100f",
+  "theme_color": "#11100f",
+  "description": "Create fictional characters and enjoy personality-driven conversations."
+}
